@@ -561,7 +561,7 @@ body.lang-en .vi{display:none!important}
         </div>
         <div class="pocket">
           <div class="lbl">PASSENGER / VIP</div>
-          <div class="pg" id="ppGuest">Kính gửi Quý khách</div>
+          <div class="pg" id="ppGuest">Thân gửi Quý khách</div>
         </div>
       </div>
 
@@ -850,9 +850,9 @@ function setLang(l){
   all('option[data-vi]').forEach(o=>o.textContent=o.dataset[LANG]);
   all('[data-ph-vi]').forEach(e=>e.placeholder=LANG==='en'?e.dataset.phEn:e.dataset.phVi);
   all('.lang-btn').forEach(b=>b.classList.toggle('primary',b.dataset.lang===LANG));
-  if(guestName){$('#ppGuest').textContent=T('Kính gửi ','Dear ')+guestName;}
-  else{$('#ppGuest').textContent=T('Kính gửi Quý khách','Dear Guest');}
-  document.title=T('Kính gửi ','Dear ')+(guestName||T('Quý khách','Guest'))+' / Duy Tuấn & Linh Giang (TG-0901)';
+  if(guestName){$('#ppGuest').textContent=T('Thân gửi ','Dear ')+guestName;}
+  else{$('#ppGuest').textContent=T('Thân gửi Quý khách','Dear Guest');}
+  document.title=T('Thân gửi ','Dear ')+(guestName||T('Quý khách','Guest'))+' / Duy Tuấn & Linh Giang (TG-0901)';
   if(typeof fit==='function')fit();
 }
 all('.lang-btn').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
@@ -951,7 +951,7 @@ addEventListener('scroll',()=>{if(!rafScroll)rafScroll=requestAnimationFrame(onS
 revealVisible();
 
 if($('#copyInvite'))$('#copyInvite').onclick=()=>{
-  const who=guestName?(T('Kính gửi ','Dear ')+guestName):T('Kính gửi Quý khách','Dear Guest');
+  const who=guestName?(T('Thân gửi ','Dear ')+guestName):T('Thân gửi Quý khách','Dear Guest');
   const txt=LANG==='en'
     ?`✈ INVITATION / FLIGHT TG-0901\n${who},\nYou are cordially invited to the wedding reception of Duy Tuấn & Linh Giang\n📅 15:30 Saturday, 09/01/2027\n📍 Bride’s family home, directions: ${MAP_URL}\n🔗 ${location.href}`
     :`✈ THIỆP MỜI / CHUYẾN BAY TG-0901\n${who},\nTrân trọng kính mời đến dự bữa tiệc mừng lễ vu quy của Duy Tuấn & Linh Giang\n📅 15:30 Thứ Bảy, 09/01/2027\n📍 Tư gia nhà gái, chỉ đường: ${MAP_URL}\n🔗 ${location.href}`;

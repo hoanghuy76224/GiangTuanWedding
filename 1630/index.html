@@ -7,10 +7,10 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Trân trọng kính mời / Lễ Vu Quy Duy Tuấn &amp; Linh Giang">
 <meta property="og:description" content="Trân trọng kính mời lên chuyến bay hạnh phúc TG-0901 / 16:30 Thứ Bảy 09.01.2027 / Tư gia nhà gái">
-<meta property="og:image" content="https://giangtuanwedding.khunglongcon.com/og.jpg">
+<meta property="og:image" content="https://giangtuanwedding.khunglongcon.com/og-paris.jpg">
 <meta property="og:url" content="https://giangtuanwedding.khunglongcon.com/1630/">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="1500">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -561,7 +561,7 @@ body.lang-en .vi{display:none!important}
         </div>
         <div class="pocket">
           <div class="lbl">PASSENGER / VIP</div>
-          <div class="pg" id="ppGuest">Kính gửi Quý khách</div>
+          <div class="pg" id="ppGuest">Thân gửi Quý khách</div>
         </div>
       </div>
 
@@ -850,9 +850,9 @@ function setLang(l){
   all('option[data-vi]').forEach(o=>o.textContent=o.dataset[LANG]);
   all('[data-ph-vi]').forEach(e=>e.placeholder=LANG==='en'?e.dataset.phEn:e.dataset.phVi);
   all('.lang-btn').forEach(b=>b.classList.toggle('primary',b.dataset.lang===LANG));
-  if(guestName){$('#ppGuest').textContent=T('Kính gửi ','Dear ')+guestName;}
-  else{$('#ppGuest').textContent=T('Kính gửi Quý khách','Dear Guest');}
-  document.title=T('Kính gửi ','Dear ')+(guestName||T('Quý khách','Guest'))+' / Duy Tuấn & Linh Giang (TG-0901)';
+  if(guestName){$('#ppGuest').textContent=T('Thân gửi ','Dear ')+guestName;}
+  else{$('#ppGuest').textContent=T('Thân gửi Quý khách','Dear Guest');}
+  document.title=T('Thân gửi ','Dear ')+(guestName||T('Quý khách','Guest'))+' / Duy Tuấn & Linh Giang (TG-0901)';
   if(typeof fit==='function')fit();
 }
 all('.lang-btn').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
@@ -951,7 +951,7 @@ addEventListener('scroll',()=>{if(!rafScroll)rafScroll=requestAnimationFrame(onS
 revealVisible();
 
 if($('#copyInvite'))$('#copyInvite').onclick=()=>{
-  const who=guestName?(T('Kính gửi ','Dear ')+guestName):T('Kính gửi Quý khách','Dear Guest');
+  const who=guestName?(T('Thân gửi ','Dear ')+guestName):T('Thân gửi Quý khách','Dear Guest');
   const txt=LANG==='en'
     ?`✈ INVITATION / FLIGHT TG-0901\n${who},\nYou are cordially invited to the wedding reception of Duy Tuấn & Linh Giang\n📅 16:30 Saturday, 09/01/2027\n📍 Bride’s family home, directions: ${MAP_URL}\n🔗 ${location.href}`
     :`✈ THIỆP MỜI / CHUYẾN BAY TG-0901\n${who},\nTrân trọng kính mời đến dự bữa tiệc mừng lễ vu quy của Duy Tuấn & Linh Giang\n📅 16:30 Thứ Bảy, 09/01/2027\n📍 Tư gia nhà gái, chỉ đường: ${MAP_URL}\n🔗 ${location.href}`;
