@@ -60,7 +60,7 @@ th{color:var(--mute);font-weight:600;font-size:11px;text-transform:uppercase;let
 </section>
 
 <section id="t-guest" class="hide">
-<div class="card"><h2>Tạo link mời</h2><p class="note">Không nhập tên thì thiệp hiện Kính gửi quý gia đình.</p><textarea id="gl" rows="3" placeholder="Mỗi dòng một tên, vd:&#10;Gia đình bác Hùng&#10;Anh Tuấn"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="add">Tạo link</button></div></div>
+<div class="card"><h2>Tạo link mời</h2><p class="note">Không nhập tên thì thiệp hiện Kính gửi quý gia đình.</p><div class="row" style="margin-bottom:8px"><label for="gslot" style="font-weight:600">Thiệp giờ</label><select id="gslot"><option value="1530">15:30</option><option value="1630" selected>16:30</option></select></div><textarea id="gl" rows="3" placeholder="Mỗi dòng một tên, vd:&#10;Gia đình bác Hùng&#10;Anh Tuấn"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="add">Tạo link</button></div></div>
 <div class="card"><h2>Danh sách link <span id="gcount"></span></h2><div class="row" style="margin-bottom:8px"><input id="lq" placeholder="Tìm tên…"></div>
 <div class="row" style="margin-bottom:8px"><button class="btn ghost sm" id="xls">Xuất Excel kèm link</button><button class="btn ghost sm" id="cpall">Copy tất cả</button><button class="btn ghost sm" id="clr">Xóa danh sách</button></div><div id="gls"><div class="empty">Đang tải…</div></div></div></section>
 <section id="t-gift" class="hide">
@@ -77,7 +77,7 @@ th{color:var(--mute);font-weight:600;font-size:11px;text-transform:uppercase;let
 <section id="t-ty" class="hide">
 <div class="card"><h2>Status cảm ơn đăng Facebook</h2><select id="tyTone"></select><div id="tyFb"></div></div>
 <div class="card"><h2>Tin nhắn cảm ơn riêng</h2><select id="tyRole"></select><input id="tyGuest" maxlength="60"><div id="tyMsg"></div></div></section>
-<section id="t-help" class="hide"><div class="card"><h2>Gửi thiệp</h2><p>Vào tab Link mời, gõ tên khách đúng như muốn hiện trên thiệp, mỗi dòng một người, rồi bấm Tạo link. Bấm Copy cạnh tên và dán vào Zalo hoặc Messenger của đúng người đó. Nút Xuất Excel kèm link cho ra file có sẵn link của từng người.</p></div>
+<section id="t-help" class="hide"><div class="card"><h2>Gửi thiệp</h2><p>Thiệp có 2 bản: 15:30 và 16:30. Vào tab Link mời, chọn Thiệp giờ trước, gõ tên khách đúng như muốn hiện trên thiệp, mỗi dòng một người, rồi bấm Tạo link. Bấm Copy cạnh tên và dán vào Zalo hoặc Messenger của đúng người đó. Nút Xuất Excel kèm link cho ra file có sẵn link của từng người.</p></div>
 <div class="card"><h2>Xem khách xác nhận</h2><p>Tab Xác nhận tham dự hiện tên, số người, lời chúc. Có ô tìm tên, lọc và nút Xuất Excel. Nút Xóa không khôi phục được.</p></div>
 <div class="card"><h2>Sổ tiền mừng</h2><p>Mở bằng mật khẩu sổ riêng, ghi từng phong bì, sửa, xóa, xuất Excel. Đổi mật khẩu sổ ở cuối trang, nhớ giữ kỹ mật khẩu mới.</p></div>
 <div class="card"><h2>Checklist</h2><p>Tab Checklist có sẵn các việc theo mốc thời gian. Xong việc nào thì tick, muốn thêm việc thì gõ vào ô cuối mỗi mốc rồi bấm Thêm, bỏ việc thì bấm Xóa. Danh sách tự lưu, mở máy nào cũng thấy.</p></div>
@@ -107,7 +107,7 @@ function render(){
   const yes=base.filter(r=>r.attend=='co');
   $('#s1').textContent=base.filter(r=>r.attend).length;$('#s2').textContent=yes.length;$('#s3').textContent=yes.reduce((a,r)=>a+(+r.count||1),0);$('#s4').textContent=base.filter(r=>r.attend=='khong').length;
   const v=base.filter(r=>(!ft||r.attend==ft)&&(!q||String(r.name).toLowerCase().includes(q)));
-  $('#tb').innerHTML=v.length?v.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td><span class="tag ${r.attend=='co'?'yes':r.attend?'no':'side'}">${r.attend=='co'?'Sẽ đến':r.attend?'Không đến':'Lời chúc'}</span></td><td>${r.attend=='co'?(+r.count||1):'-'}</td><td>${esc(r.wish||'-')}</td><td>${fmt(r.t)}</td><td><button class="btn ghost sm" data-x="${r.id}">Xóa</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Chưa có xác nhận nào</td></tr>';
+  $('#tb').innerHTML=v.length?v.map(r=>`<tr><td><b>${esc(r.name)}</b>${r.slot?`<div class="wish">Thiệp ${esc(r.slot)}</div>`:''}</td><td><span class="tag ${r.attend=='co'?'yes':r.attend?'no':'side'}">${r.attend=='co'?'Sẽ đến':r.attend?'Không đến':'Lời chúc'}</span></td><td>${r.attend=='co'?(+r.count||1):'-'}</td><td>${esc(r.wish||'-')}</td><td>${fmt(r.t)}</td><td><button class="btn ghost sm" data-x="${r.id}">Xóa</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Chưa có xác nhận nào</td></tr>';
 }
 F.onSnapshot(F.query(F.collection(db,"rsvp_giangtuan"),F.orderBy("createdAt","desc")),s=>{rows=s.docs.map(d=>({...d.data(),id:d.id,t:d.data().createdAt?.toDate?.()}));render()},e=>{$('#tb').innerHTML='<tr><td colspan="6" class="empty">Không tải được dữ liệu</td></tr>'});
 ['#q','#ft'].forEach(k=>$(k).oninput=render);
@@ -118,24 +118,25 @@ $('#csv').onclick=()=>{const c=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const
 const gcol=()=>F.collection(db,'guests_giangtuan',GKEY,'entries');
 const clean=s=>String(s??'').replace(/_/g,' ').replace(/\s+/g,' ').trim().slice(0,80).normalize('NFC');
 const fold=s=>clean(s).toLowerCase();
-const mk=n=>BASE+'?to='+encodeURIComponent(clean(n).replace(/ /g,'_'));
+const slotOf=g=>(g&&g.s)||'1630';
+const mk=g=>BASE+slotOf(g)+'/?to='+encodeURIComponent(clean(g.n).replace(/ /g,'_'));
 let gs=[],pend=[];
 const shown=()=>{const q=fold($('#lq').value);return gs.filter(g=>!q||fold(g.n).includes(q)||String(g.g||'').toLowerCase().includes(q))};
 function rg(){const v=shown();$('#gcount').textContent='('+gs.length+')';
- $('#gls').innerHTML=v.length?'<table><tbody>'+v.map(g=>`<tr><td><b>${esc(g.n)}</b>${g.g||g.note?`<div class="wish">${esc([g.g,g.note].filter(Boolean).join(' · '))}</div>`:''}<div class="link">${esc(mk(g.n))}</div></td><td style="text-align:right;white-space:nowrap"><button class="btn sm" data-c="${g.id}">Copy</button> <button class="btn ghost sm" data-d="${g.id}">Xóa</button></td></tr>`).join('')+'</tbody></table>':'<div class="empty">'+(gs.length?'Không tìm thấy':'Chưa có khách nào')+'</div>'}
+ $('#gls').innerHTML=v.length?'<table><tbody>'+v.map(g=>`<tr><td><b>${esc(g.n)}</b> <span class="tag side">${slotOf(g).replace(/(\d\d)(\d\d)/,'$1:$2')}</span>${g.g||g.note?`<div class="wish">${esc([g.g,g.note].filter(Boolean).join(' · '))}</div>`:''}<div class="link">${esc(mk(g))}</div></td><td style="text-align:right;white-space:nowrap"><button class="btn sm" data-c="${g.id}">Copy</button> <button class="btn ghost sm" data-d="${g.id}">Xóa</button></td></tr>`).join('')+'</tbody></table>':'<div class="empty">'+(gs.length?'Không tìm thấy':'Chưa có khách nào')+'</div>'}
 F.onSnapshot(gcol(),s=>{gs=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.at||0)-(b.at||0));rg()},()=>{$('#gls').innerHTML='<div class="empty">Không tải được danh sách, kiểm tra mạng rồi mở lại</div>'});
 async function saveGuests(list){const now=Date.now();
  for(let i=0;i<list.length;i+=400){const b=F.writeBatch(db);
   for(let j=i;j<Math.min(i+400,list.length);j++){const x=list[j],id=(await sha(fold(x.n))).slice(0,24),old=gs.find(g=>g.id===id);
-   b.set(F.doc(db,'guests_giangtuan',GKEY,'entries',id),{n:x.n,g:x.g||old?.g||'',note:x.note||old?.note||'',at:old?.at||now+j})}
+   b.set(F.doc(db,'guests_giangtuan',GKEY,'entries',id),{n:x.n,g:x.g||old?.g||'',note:x.note||old?.note||'',s:x.s||$('#gslot').value,at:old?.at||now+j})}
   await b.commit()}}
 try{const old=JSON.parse(localStorage.getItem('giangtuan_guests')||'[]').map(clean).filter(Boolean);if(old.length)saveGuests(old.map(n=>({n}))).then(()=>localStorage.removeItem('giangtuan_guests')).catch(()=>{})}catch(e){}
 $('#add').onclick=async()=>{const ns=$('#gl').value.split('\n').map(clean).filter(Boolean);if(!ns.length)return;try{await saveGuests(ns.map(n=>({n})));$('#gl').value='';toast('Đã thêm '+ns.length+' khách')}catch(x){toast('Chưa lưu được')}};
 $('#lq').oninput=rg;
-$('#gls').onclick=async e=>{const {c,d}=e.target.dataset;if(c)copy(mk(gs.find(g=>g.id===c).n));if(d){const x=gs.find(g=>g.id===d);if(confirm('Xóa khách '+x.n+'?'))try{await F.deleteDoc(F.doc(db,'guests_giangtuan',GKEY,'entries',d))}catch(err){toast('Không xóa được')}}};
-$('#cpall').onclick=()=>{const v=shown();if(v.length)copy(v.map(g=>g.n+': '+mk(g.n)).join('\n'))};
+$('#gls').onclick=async e=>{const {c,d}=e.target.dataset;if(c)copy(mk(gs.find(g=>g.id===c)));if(d){const x=gs.find(g=>g.id===d);if(confirm('Xóa khách '+x.n+'?'))try{await F.deleteDoc(F.doc(db,'guests_giangtuan',GKEY,'entries',d))}catch(err){toast('Không xóa được')}}};
+$('#cpall').onclick=()=>{const v=shown();if(v.length)copy(v.map(g=>g.n+': '+mk(g)).join('\n'))};
 $('#clr').onclick=async()=>{if(!gs.length||!confirm('Xóa toàn bộ '+gs.length+' khách trong danh sách? Link đã gửi vẫn mở được.'))return;try{const all=gs.slice();for(let i=0;i<all.length;i+=400){const b=F.writeBatch(db);all.slice(i,i+400).forEach(g=>b.delete(F.doc(db,'guests_giangtuan',GKEY,'entries',g.id)));await b.commit()}}catch(x){toast('Không xóa được')}};
-$('#xls').onclick=()=>{if(!gs.length)return toast('Chưa có khách');const ws=XLSX.utils.aoa_to_sheet([['Tên khách mời','Nhóm','Ghi chú','Link mời'],...gs.map(g=>[g.n,g.g||'',g.note||'',mk(g.n)])]);ws['!cols']=[{wch:34},{wch:18},{wch:24},{wch:80}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Link mời');XLSX.writeFile(wb,'link-moi-duy-tuan-linh-giang.xlsx')};
+$('#xls').onclick=()=>{if(!gs.length)return toast('Chưa có khách');const ws=XLSX.utils.aoa_to_sheet([['Tên khách mời','Nhóm','Ghi chú','Giờ','Link mời'],...gs.map(g=>[g.n,g.g||'',g.note||'',slotOf(g).replace(/(\d\d)(\d\d)/,'$1:$2'),mk(g)])]);ws['!cols']=[{wch:34},{wch:18},{wch:24},{wch:8},{wch:80}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Link mời');XLSX.writeFile(wb,'link-moi-duy-tuan-linh-giang.xlsx')};
 
 /* Checklist: dùng chung giữa các máy */
 const CK_DEF=[
