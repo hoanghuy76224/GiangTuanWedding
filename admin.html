@@ -51,7 +51,7 @@ th{color:var(--mute);font-weight:600;font-size:11px;text-transform:uppercase;let
 <div id="lock"><form id="lf"><h1>Duy Tuấn &amp; Linh Giang</h1><div class="sub">FLIGHT TG-0901 · ADMIN</div><input id="lp" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu quản trị"><button class="btn">Đăng nhập</button><div id="lerr"></div></form></div><script src="/xlsx.min.js"></script>
 <div class="wrap">
 <h1>Duy Tuấn &amp; Linh Giang</h1><div class="sub">FLIGHT TG-0901 · TRANG QUẢN LÝ</div>
-<div class="tabs"><button class="on" data-t="rsvp">Xác nhận tham dự</button><button data-t="guest">Link mời</button><button data-t="gift">Tiền mừng</button><button data-t="check">Checklist</button><button data-t="ty">Cảm ơn</button><button data-t="help">Hướng dẫn</button></div>
+<div class="tabs"><button class="on" data-t="rsvp">Xác nhận tham dự</button><button data-t="guest">Link mời</button><button data-t="map">Bản đồ</button><button data-t="gift">Tiền mừng</button><button data-t="check">Checklist</button><button data-t="ty">Cảm ơn</button><button data-t="help">Hướng dẫn</button></div>
 
 <section id="t-rsvp">
 <div class="stats"><div class="stat"><b id="s1">0</b><small>Lượt xác nhận</small></div><div class="stat"><b id="s2">0</b><small>Sẽ đến</small></div><div class="stat"><b id="s3">0</b><small>Tổng số người</small></div><div class="stat"><b id="s4">0</b><small>Không đến</small></div></div>
@@ -63,6 +63,12 @@ th{color:var(--mute);font-weight:600;font-size:11px;text-transform:uppercase;let
 <div class="card"><h2>Tạo link mời</h2><p class="note">Không nhập tên thì thiệp hiện Kính gửi quý gia đình.</p><div class="row" style="margin-bottom:8px"><label for="gslot" style="font-weight:600">Thiệp giờ</label><select id="gslot"><option value="1530">15:30</option><option value="1630" selected>16:30</option></select></div><textarea id="gl" rows="3" placeholder="Mỗi dòng một tên, vd:&#10;Gia đình bác Hùng&#10;Anh Tuấn"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="add">Tạo link</button></div></div>
 <div class="card"><h2>Danh sách link <span id="gcount"></span></h2><div class="row" style="margin-bottom:8px"><input id="lq" placeholder="Tìm tên…"></div>
 <div class="row" style="margin-bottom:8px"><button class="btn ghost sm" id="xls">Xuất Excel kèm link</button><button class="btn ghost sm" id="cpall">Copy tất cả</button><button class="btn ghost sm" id="clr">Xóa danh sách</button></div><div id="gls"><div class="empty">Đang tải…</div></div></div></section>
+<section id="t-map" class="hide">
+<div class="card"><h2>Link Google Maps (Chỉ đường)</h2><p class="note">Dán link Google Maps địa điểm mới vào ô bên dưới rồi bấm Lưu. Cả 2 thiệp 15:30 và 16:30 sẽ tự đổi nút Chỉ đường ngay lập tức.</p>
+<form id="mapForm" class="row" style="margin-bottom:10px"><input id="mapUrl" type="url" maxlength="500" placeholder="https://maps.app.goo.gl/..." required><button class="btn" id="mapSave">Lưu link mới</button></form>
+<div class="row"><button class="btn ghost sm" type="button" id="mapTest">Mở thử bản đồ</button><button class="btn ghost sm" type="button" id="mapReset">Khôi phục mặc định</button></div>
+<div class="gmsg" id="mapMsg"></div></div>
+</section>
 <section id="t-gift" class="hide">
 <div class="card" id="gLock"><h2>Sổ tiền mừng</h2><form id="gLf" class="row"><input id="gPw" type="password" placeholder="Mật khẩu sổ tiền mừng" autocomplete="off" required><button class="btn">Mở sổ</button></form><div class="gmsg" id="gLm"></div></div>
 <div id="gApp" class="hide">
@@ -82,6 +88,7 @@ th{color:var(--mute);font-weight:600;font-size:11px;text-transform:uppercase;let
 <div class="card"><h2>Sổ tiền mừng</h2><p>Mở bằng mật khẩu sổ riêng, ghi từng phong bì, sửa, xóa, xuất Excel. Đổi mật khẩu sổ ở cuối trang, nhớ giữ kỹ mật khẩu mới.</p></div>
 <div class="card"><h2>Checklist</h2><p>Tab Checklist có sẵn các việc theo mốc thời gian. Xong việc nào thì tick, muốn thêm việc thì gõ vào ô cuối mỗi mốc rồi bấm Thêm, bỏ việc thì bấm Xóa. Danh sách tự lưu, mở máy nào cũng thấy.</p></div>
 <div class="card"><h2>Cảm ơn</h2><p>Tab Cảm ơn có sẵn mẫu status đăng Facebook và tin nhắn riêng cho từng khách. Chọn kiểu, sửa theo ý rồi bấm Copy. Phần sửa không được lưu lại, nên sửa xong copy luôn.</p></div>
+<div class="card"><h2>Đổi link Google Maps</h2><p>Vào tab Bản đồ, dán link Google Maps mới (lấy từ nút Chia sẻ trên Google Maps) rồi bấm Lưu link mới. Cả 2 thiệp 15:30 và 16:30 sẽ tự cập nhật nút Chỉ đường mà không cần gửi lại link thiệp.</p></div>
 <div class="card"><h2>Lưu ý</h2><p>Nếu đang mở trong Messenger hoặc Zalo mà không tải được file, bấm dấu ba chấm và chọn mở bằng Chrome hoặc Safari.</p></div>
 </section>
 </div><div id="toast"></div>
@@ -90,7 +97,7 @@ const $=s=>document.querySelector(s),BASE='https://giangtuanwedding.khunglongcon
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)};
 const copy=t=>navigator.clipboard.writeText(t).then(()=>toast('Đã copy')).catch(()=>prompt('Copy:',t));
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$('#t-rsvp').classList.toggle('hide',b.dataset.t!='rsvp');$('#t-guest').classList.toggle('hide',b.dataset.t!='guest');$('#t-gift').classList.toggle('hide',b.dataset.t!='gift');$('#t-check').classList.toggle('hide',b.dataset.t!='check');$('#t-ty').classList.toggle('hide',b.dataset.t!='ty');$('#t-help').classList.toggle('hide',b.dataset.t!='help')});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));['rsvp','guest','map','gift','check','ty','help'].forEach(k=>$('#t-'+k).classList.toggle('hide',b.dataset.t!=k))});
 
 const HASH='5313e5bf17148de844ff74be3663d47c6e361ca469b30a36337701233c89a15e';
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -137,6 +144,15 @@ $('#gls').onclick=async e=>{const {c,d}=e.target.dataset;if(c)copy(mk(gs.find(g=
 $('#cpall').onclick=()=>{const v=shown();if(v.length)copy(v.map(g=>g.n+': '+mk(g)).join('\n'))};
 $('#clr').onclick=async()=>{if(!gs.length||!confirm('Xóa toàn bộ '+gs.length+' khách trong danh sách? Link đã gửi vẫn mở được.'))return;try{const all=gs.slice();for(let i=0;i<all.length;i+=400){const b=F.writeBatch(db);all.slice(i,i+400).forEach(g=>b.delete(F.doc(db,'guests_giangtuan',GKEY,'entries',g.id)));await b.commit()}}catch(x){toast('Không xóa được')}};
 $('#xls').onclick=()=>{if(!gs.length)return toast('Chưa có khách');const ws=XLSX.utils.aoa_to_sheet([['Tên khách mời','Nhóm','Ghi chú','Giờ','Link mời'],...gs.map(g=>[g.n,g.g||'',g.note||'',slotOf(g).replace(/(\d\d)(\d\d)/,'$1:$2'),mk(g)])]);ws['!cols']=[{wch:34},{wch:18},{wch:24},{wch:8},{wch:80}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Link mời');XLSX.writeFile(wb,'link-moi-duy-tuan-linh-giang.xlsx')};
+
+/* Đổi link Google Maps (tự cập nhật trên cả 2 thiệp 15:30 & 16:30) */
+const DEF_MAP='https://maps.app.goo.gl/YnnrWp9BZJAB2wND8';
+const mapRef=F.doc(db,'guests_giangtuan','72fbb0ecec28879dc69b0699e8eb63cf4494ef4d','entries','settings');
+$('#mapUrl').value=DEF_MAP;
+F.onSnapshot(mapRef,d=>{const u=d.exists()&&d.data().mapUrl;if(u&&/^https?:\/\//i.test(u)){if(document.activeElement!==$('#mapUrl'))$('#mapUrl').value=u}},()=>{});
+$('#mapForm').onsubmit=async e=>{e.preventDefault();const u=$('#mapUrl').value.trim();if(!/^https?:\/\//i.test(u)){$('#mapMsg').textContent='Link cần bắt đầu bằng https:// hoặc http://';return}$('#mapSave').disabled=true;$('#mapMsg').textContent='Đang lưu…';try{await F.setDoc(mapRef,{mapUrl:u,updatedAt:Date.now()},{merge:true});$('#mapMsg').textContent='Đã lưu! Nút Chỉ đường trên cả 2 thiệp đã cập nhật.';toast('Đã lưu link bản đồ')}catch(err){$('#mapMsg').textContent='Chưa lưu được, kiểm tra mạng rồi thử lại'}$('#mapSave').disabled=false};
+$('#mapTest').onclick=()=>{const u=$('#mapUrl').value.trim()||DEF_MAP;if(/^https?:\/\//i.test(u))window.open(u,'_blank','noopener')};
+$('#mapReset').onclick=async()=>{if(!confirm('Khôi phục về link Google Maps mặc định?'))return;$('#mapUrl').value=DEF_MAP;try{await F.setDoc(mapRef,{mapUrl:DEF_MAP,updatedAt:Date.now()},{merge:true});$('#mapMsg').textContent='Đã khôi phục link mặc định.';toast('Đã khôi phục')}catch(err){$('#mapMsg').textContent='Chưa lưu được'}};
 
 /* Checklist: dùng chung giữa các máy */
 const CK_DEF=[

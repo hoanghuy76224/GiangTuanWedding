@@ -694,7 +694,7 @@ body.lang-en .vi{display:none!important}
         </div>
         <div class="tk-actions">
       <div class="btn-row">
-        <a class="btn-navy" href="https://maps.app.goo.gl/YnnrWp9BZJAB2wND8" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg><span class="vi">Chỉ đường</span><span class="en">Directions</span></a>
+        <a class="btn-navy" id="mapLink" href="https://maps.app.goo.gl/YnnrWp9BZJAB2wND8" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg><span class="vi">Chỉ đường</span><span class="en">Directions</span></a>
       </div>
         </div>
       </div>
@@ -835,6 +835,8 @@ body.lang-en .vi{display:none!important}
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const COL='rsvp_giangtuan';
+let MAP_URL='https://maps.app.goo.gl/YnnrWp9BZJAB2wND8';
+fetch('https://firestore.googleapis.com/v1/projects/vo-iu-dino-848d2/databases/(default)/documents/guests_giangtuan/72fbb0ecec28879dc69b0699e8eb63cf4494ef4d/entries/settings').then(r=>r.ok?r.json():null).then(d=>{const u=d?.fields?.mapUrl?.stringValue;if(u&&/^https?:\/\//i.test(u)){MAP_URL=u;const ml=$('#mapLink');if(ml)ml.href=u}}).catch(()=>{});
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)};
 
 const rawTo=new URLSearchParams(location.search).get('to');
@@ -951,8 +953,8 @@ revealVisible();
 if($('#copyInvite'))$('#copyInvite').onclick=()=>{
   const who=guestName?(T('Kính gửi ','Dear ')+guestName):T('Kính gửi Quý khách','Dear Guest');
   const txt=LANG==='en'
-    ?`✈ INVITATION / FLIGHT TG-0901\n${who},\nYou are cordially invited to the wedding reception of Duy Tuấn & Linh Giang\n📅 16:30 Saturday, 09/01/2027\n📍 Bride’s family home, directions: https://maps.app.goo.gl/YnnrWp9BZJAB2wND8\n🔗 ${location.href}`
-    :`✈ THIỆP MỜI / CHUYẾN BAY TG-0901\n${who},\nTrân trọng kính mời đến dự bữa tiệc mừng lễ vu quy của Duy Tuấn & Linh Giang\n📅 16:30 Thứ Bảy, 09/01/2027\n📍 Tư gia nhà gái, chỉ đường: https://maps.app.goo.gl/YnnrWp9BZJAB2wND8\n🔗 ${location.href}`;
+    ?`✈ INVITATION / FLIGHT TG-0901\n${who},\nYou are cordially invited to the wedding reception of Duy Tuấn & Linh Giang\n📅 16:30 Saturday, 09/01/2027\n📍 Bride’s family home, directions: ${MAP_URL}\n🔗 ${location.href}`
+    :`✈ THIỆP MỜI / CHUYẾN BAY TG-0901\n${who},\nTrân trọng kính mời đến dự bữa tiệc mừng lễ vu quy của Duy Tuấn & Linh Giang\n📅 16:30 Thứ Bảy, 09/01/2027\n📍 Tư gia nhà gái, chỉ đường: ${MAP_URL}\n🔗 ${location.href}`;
   navigator.clipboard.writeText(txt).then(()=>toast(T('Đã sao chép lời mời!','Invitation copied!'))).catch(()=>toast(T('Không sao chép được','Could not copy')));
 };
 
