@@ -562,6 +562,10 @@ body.lang-en .vi{display:none!important}
         <div class="pocket">
           <div class="lbl">PASSENGER / VIP</div>
           <div class="pg" id="ppGuest">Kính gửi Quý khách</div>
+<script>
+(function(){try{var q=new URLSearchParams(location.search),t=q.get('to');if(t){t=t.replace(/_/g,' ').trim().slice(0,80);if(t)document.getElementById('ppGuest').textContent=(q.get('lang')==='en'?'Dear ':'Kính gửi ')+t}}catch(e){}
+var s=document.getElementById('ppStage');if(s){var f=function(){window.__ppTap=1};s.addEventListener('click',f);s.addEventListener('touchend',f);s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')f()})}})();
+</script>
         </div>
       </div>
 
@@ -665,6 +669,9 @@ body.lang-en .vi{display:none!important}
       <div class="tk-main">
         <div class="tk-script"><span class="vi">Trân trọng kính mời</span><span class="en">You are cordially invited</span></div>
         <div class="tk-guest" id="passengerName"><span class="vi">QUÝ KHÁCH</span><span class="en">OUR DEAR GUEST</span></div>
+<script>
+(function(){try{var t=new URLSearchParams(location.search).get('to');if(t){t=t.replace(/_/g,' ').trim().slice(0,80);if(t)document.getElementById('passengerName').textContent=t.toUpperCase()}}catch(e){}})();
+</script>
         <p class="tk-desc"><span class="vi">đến dự bữa tiệc mừng lễ vu quy, chung vui cùng gia đình chúng tôi trên chuyến bay hạnh phúc</span><span class="en">to join our family in celebrating our daughter’s wedding on this flight of happiness</span></p>
 
         <div class="tk-perf" aria-hidden="true"><span>✈</span></div>
@@ -889,6 +896,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){bgmWas=!bg
 setLang(new URLSearchParams(location.search).get('lang')==='en'?'en':'vi');
 $('#ppStage').onclick=openPassport;
 $('#ppStage').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPassport()}};
+if(window.__ppTap)openPassport();
 
 /* Smooth scroll-reveal, stagger, progress bar & subtle sky parallax */
 document.documentElement.classList.add('has-rv');
