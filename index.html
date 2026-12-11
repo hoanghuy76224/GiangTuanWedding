@@ -448,6 +448,20 @@ button{cursor:pointer}
 .hero-fam p{font-size:12.6px;font-weight:600;color:var(--navy);line-height:1.7;white-space:nowrap}
 .hero-fam .sep{background:var(--gold2);opacity:.6;border-radius:1px}
 
+
+/* Đảo hướng theo khách: máy bay từ góc dưới trái bay lên góc trên phải, tim + chữ sang phải */
+.big-jet-wrap{right:auto;left:-18px;animation-name:bigJetCruiseR}
+@keyframes bigJetCruiseR{
+  0%{transform:translate(-115px,115px) scale(.86);opacity:0}
+  10%{opacity:1}
+  88%{opacity:1}
+  100%{transform:translate(260px,-250px) scale(.96);opacity:0}
+}
+.big-jet-wrap img{transform:rotate(42deg);filter:drop-shadow(18px 22px 14px rgba(35,28,20,.26))}
+.heart-contrail{align-self:flex-end;margin-left:0;margin-right:4px;text-align:right}
+.heart-contrail svg{margin-left:auto;transform:scaleX(-1)}
+.heart-quote{padding-left:0;padding-right:6px}
+
 /* Ảnh cặp đôi */
 .couple-card{padding:10px;border-radius:22px;background:#fff;border:1px solid rgba(15,37,55,.07);box-shadow:0 12px 30px rgba(15,37,55,.08)}
 .couple-card img{display:block;width:100%;height:auto;border-radius:14px}
