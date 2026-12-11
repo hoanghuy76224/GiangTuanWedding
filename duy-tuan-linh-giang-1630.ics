@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KhungLongCon//Wedding TG-0901//VI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:tg0901-1630@giangtuanwedding.khunglongcon.com
+DTSTAMP:20261211T090000Z
+DTSTART:20270109T093000Z
+DTEND:20270109T133000Z
+SUMMARY:Lễ Vu Quy Duy Tuấn & Linh Giang (16:30)
+DESCRIPTION:Trân trọng kính mời đến dự bữa tiệc mừng lễ vu quy của Duy Tuấn & Linh Giang (Chuyến bay TG-0901). Chỉ đường: https://maps.app.goo.gl/YnnrWp9BZJAB2wND8
+LOCATION:Tư gia nhà gái, Ô Diên, Hà Nội
+END:VEVENT
+END:VCALENDAR
