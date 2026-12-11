@@ -26,6 +26,13 @@ export async function onRequest(context) {
     `<title>${ogTitle}</title>`
   );
 
+  // og:url phải giữ ?to=, nếu không Messenger lấy thẻ của link gốc và mất tên khách
+  const ogUrl = `${url.origin}${url.pathname}?to=${encodeURIComponent(rawTo)}`;
+  html = html.replace(
+    /<meta property="og:url" content="[^"]*">/,
+    () => `<meta property="og:url" content="${ogUrl}">`
+  );
+
   return new Response(html, {
     status: res.status,
     statusText: res.statusText,
