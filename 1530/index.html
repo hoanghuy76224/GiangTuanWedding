@@ -697,7 +697,6 @@ body.lang-en .vi{display:none!important}
         <div class="tk-actions">
       <div class="btn-row">
         <a class="btn-navy" href="https://maps.app.goo.gl/YnnrWp9BZJAB2wND8" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg><span class="vi">Chỉ đường</span><span class="en">Directions</span></a>
-        <button class="btn-ghost" id="copyInvite" type="button"><span class="vi">Sao chép lời mời</span><span class="en">Copy invitation</span></button>
       </div>
         </div>
       </div>
@@ -948,7 +947,7 @@ function onScrollFrame(){
 addEventListener('scroll',()=>{if(!rafScroll)rafScroll=requestAnimationFrame(onScrollFrame)},{passive:true});
 revealVisible();
 
-$('#copyInvite').onclick=()=>{
+if($('#copyInvite'))$('#copyInvite').onclick=()=>{
   const who=guestName?(T('Kính gửi ','Dear ')+guestName):T('Kính gửi Quý khách','Dear Guest');
   const txt=LANG==='en'
     ?`✈ INVITATION / FLIGHT TG-0901\n${who},\nYou are cordially invited to the wedding reception of Duy Tuấn & Linh Giang\n📅 15:30 Saturday, 09/01/2027\n📍 Bride’s family home, directions: https://maps.app.goo.gl/YnnrWp9BZJAB2wND8\n🔗 ${location.href}`
