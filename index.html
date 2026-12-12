@@ -279,12 +279,13 @@ button{cursor:pointer}
 .tk-mid{font:700 10px/1.3 'JetBrains Mono',monospace;color:var(--gold2);letter-spacing:.1em}
 .tk-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:12px;text-align:center}
 .tk-cell{padding:11px 8px;border-radius:12px;background:#FAF7F0;border:1px solid rgba(197,160,89,.32)}
-.tk-cell-full{grid-column:1 / -1;padding:13px 12px;background:linear-gradient(180deg,#FBF7EE 0%,#F5EDDC 100%);border:1.2px solid rgba(197,160,89,.55)}
+.tk-cell-full{grid-column:1 / -1;padding:13px 8px;background:linear-gradient(180deg,#FBF7EE 0%,#F5EDDC 100%);border:1.2px solid rgba(197,160,89,.55)}
 .tk-cell small{display:block;font:600 9px/1.2 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--gold2);text-transform:uppercase}
 .tk-cell b{display:block;margin-top:4px;font:700 16.5px/1.2 'JetBrains Mono',monospace;color:var(--navy);letter-spacing:.01em}
 .tk-cell.tk-time b{font-size:19px;color:#0A1C2C}
-.tk-cell-full b{font:700 15.5px/1.25 'Be Vietnam Pro',sans-serif;letter-spacing:.04em;color:var(--navy)}
-.tk-cell span{display:block;margin-top:2px;font-size:10.8px;color:var(--slate);white-space:nowrap}
+.tk-cell-full b{font:700 17.5px/1.25 'Be Vietnam Pro',sans-serif;letter-spacing:.04em;color:var(--navy)}
+.tk-cell > span{display:block;margin-top:2px;font-size:10.8px;color:var(--slate);white-space:nowrap}
+.tk-cell-full > span{margin-top:4px;font-size:10.2px;line-height:1.45;white-space:normal}
 .ticket::before,.ticket::after{content:"";position:absolute;right:45px;width:18px;height:18px;border-radius:50%;background:var(--ivory);z-index:2}
 .ticket::before{top:-9px;box-shadow:inset 0 -1px 0 rgba(15,37,55,.08)}
 .ticket::after{bottom:-9px;box-shadow:inset 0 1px 0 rgba(15,37,55,.08)}
@@ -696,7 +697,7 @@ var s=document.getElementById('ppStage');if(s){var f=function(){window.__ppTap=1
           <div class="tk-cell tk-cell-full">
             <small><span class="vi">Cửa đến</span><span class="en">Gate</span></small>
             <b><span class="vi">TƯ GIA NHÀ GÁI</span><span class="en">BRIDE’S FAMILY HOME</span></b>
-            <span>Ô Diên, Hà Nội</span>
+            <span><span class="vi">Ô Diên, Hà Nội<br>(Địa chỉ cũ: Cụm 3, Liên Trung, Đan Phượng, HN)</span><span class="en">Ô Diên, Hà Nội<br>(Former address: Cụm 3, Liên Trung, Đan Phượng, HN)</span></span>
           </div>
         </div>
         <div class="tk-actions">
